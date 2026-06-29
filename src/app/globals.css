@@ -1,0 +1,142 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap");
+@import "tailwindcss";
+
+@theme {
+  --color-mauve: #a66b7c;
+  --color-plum: #5e3a47;
+  --color-blush: #f5e9ed;
+  --color-charcoal: #1e1e1e;
+  --color-ivory: #faf7f5;
+  --color-gold: #c9a882;
+  --color-muted: #8a8a8a;
+  --font-serif: "Playfair Display";
+  --font-sans: "Inter";
+}
+
+:root {
+  --mauve: #a66b7c;
+  --plum: #5e3a47;
+  --blush: #f5e9ed;
+  --charcoal: #1e1e1e;
+  --ivory: #faf7f5;
+  --gold: #c9a882;
+  --muted: #8a8a8a;
+  --white: #ffffff;
+  --font-playfair: "Playfair Display";
+  --font-inter: "Inter";
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+body {
+  margin: 0;
+  background: #ffffff;
+  color: var(--charcoal);
+  font-family: var(--font-inter), sans-serif;
+  overflow-x: hidden;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button:focus-visible,
+a:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 4px;
+}
+
+::selection {
+  background: var(--mauve);
+  color: white;
+}
+
+.font-display {
+  font-family: var(--font-playfair), serif;
+  letter-spacing: 0;
+}
+
+.section-shell {
+  margin: 0 auto;
+  width: min(1160px, calc(100% - 40px));
+}
+
+.label {
+  color: var(--mauve);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.headline {
+  color: var(--charcoal);
+  font-family: var(--font-playfair), serif;
+  font-size: clamp(42px, 6vw, 64px);
+  font-weight: 400;
+  line-height: 0.98;
+  letter-spacing: 0;
+}
+
+.body-copy {
+  color: var(--muted);
+  font-size: 16px;
+  line-height: 1.7;
+  max-width: 55ch;
+}
+
+.pill {
+  align-items: center;
+  border-radius: 999px;
+  display: inline-flex;
+  font-size: 12px;
+  font-weight: 700;
+  gap: 8px;
+  justify-content: center;
+  letter-spacing: 0.06em;
+  min-height: 46px;
+  padding: 0 22px;
+  text-transform: uppercase;
+  transition: transform 200ms ease, box-shadow 200ms ease, background 200ms ease, color 200ms ease, border-color 200ms ease;
+}
+
+.pill:hover {
+  transform: translateY(-1px) scale(1.02);
+}
+
+.image-cover {
+  height: 100%;
+  object-fit: cover;
+  width: 100%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.001ms !important;
+  }
+}
