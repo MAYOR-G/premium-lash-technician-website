@@ -1,4 +1,4 @@
-const heroCloseup = "/images/lash-brow-closeup.png";
+const heroCloseup = "/images/lashed-premium-hero.png";
 
 const realLashImages = {
   studio: "/images/real-studio-treatment.jpg",

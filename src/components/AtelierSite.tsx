@@ -15,6 +15,7 @@ import {
   Music2,
   Pin,
   Send,
+  Sparkles,
   Wand2,
   X,
 } from "lucide-react";
@@ -67,7 +68,11 @@ function Header() {
   const [open, setOpen] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 42);
+    const onScroll = () => {
+      const hero = document.querySelector<HTMLElement>("#top");
+      const trigger = hero ? hero.offsetHeight - 16 : 80;
+      setScrolled(window.scrollY > trigger);
+    };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
@@ -77,7 +82,7 @@ function Header() {
     <header
       className={`fixed left-0 top-0 z-50 h-[76px] w-full transition-all duration-300 ${
         scrolled || open
-          ? "bg-white/95 text-charcoal shadow-[0_10px_40px_rgba(30,30,30,0.08)] backdrop-blur-xl"
+          ? "bg-white text-charcoal shadow-[0_2px_10px_rgba(0,0,0,0.04)]"
           : "bg-transparent text-white"
       }`}
     >
@@ -102,7 +107,7 @@ function Header() {
           ))}
         </nav>
         <div className="flex items-center gap-3">
-          <a className="pill bg-mauve text-white shadow-[0_14px_32px_rgba(166,107,124,0.28)]" href="#book">
+          <a className="pill bg-mauve text-white shadow-[0_14px_32px_rgba(212,165,165,0.26)]" href="#book">
             Book Now
           </a>
           <button
@@ -149,7 +154,7 @@ function Hero() {
         className="absolute inset-0"
         initial={{ opacity: 0, scale: 1 }}
         animate={{ opacity: 1, scale: 1.06 }}
-        transition={{ opacity: { duration: 0.5 }, scale: { duration: 12, ease: "easeOut" } }}
+          transition={{ opacity: { duration: 0.5 }, scale: { duration: 12, ease: "easeOut" } }}
       >
         <Image
           src={heroImage}
@@ -161,11 +166,12 @@ function Hero() {
           className="image-cover"
         />
       </motion.div>
-      <div className="absolute inset-0 bg-[linear-gradient(to_right,rgba(20,15,15,0.78),rgba(20,15,15,0.22))]" />
+      <div className="absolute inset-0 bg-[linear-gradient(to_right,rgba(20,20,20,0.68),transparent_56%)]" />
+      <div className="absolute inset-0 bg-[linear-gradient(to_top,rgba(17,17,17,0.36),transparent_54%)]" />
       <div className="section-shell relative z-10 flex min-h-screen items-center pt-[76px]">
         <div className="max-w-[720px]">
           <motion.p
-            className="mb-7 text-[12px] font-semibold uppercase tracking-[0.16em] text-gold"
+            className="mb-7 text-[12px] font-semibold uppercase tracking-[0.16em] text-mauve"
             initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.35, duration: 0.45 }}
@@ -194,7 +200,7 @@ function Hero() {
             </motion.span>
           </h1>
           <motion.p
-            className="mt-8 max-w-[520px] text-lg leading-8 text-white/80"
+            className="mt-8 max-w-[520px] text-lg leading-8 text-white/88"
             initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 1.02, duration: 0.5 }}
@@ -207,10 +213,10 @@ function Hero() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 1.18, duration: 0.45 }}
           >
-            <a className="pill bg-mauve text-white shadow-[0_18px_42px_rgba(166,107,124,0.34)]" href="#book">
+            <a className="pill bg-mauve text-white shadow-[0_18px_42px_rgba(212,165,165,0.34)]" href="#book">
               Book Appointment
             </a>
-            <a className="pill border border-white/70 text-white hover:bg-white hover:text-charcoal" href="#work">
+            <a className="pill border border-white/55 text-white hover:border-mauve hover:bg-white/10" href="#work">
               View Portfolio
             </a>
           </motion.div>
@@ -218,13 +224,13 @@ function Hero() {
       </div>
       <motion.a
         href="#about"
-        className="absolute bottom-8 left-1/2 z-10 flex -translate-x-1/2 flex-col items-center gap-3 text-gold"
+        className="absolute bottom-8 left-1/2 z-10 flex -translate-x-1/2 flex-col items-center gap-3 text-mauve"
         aria-label="Scroll to atelier introduction"
         initial={{ opacity: 0 }}
         animate={{ opacity: 1, y: [0, 8, 0] }}
         transition={{ opacity: { delay: 1.5, duration: 0.4 }, y: { repeat: Infinity, duration: 1.8 } }}
       >
-        <span className="h-12 w-px bg-gold" />
+        <span className="h-12 w-px bg-mauve" />
         <ChevronDown size={20} />
       </motion.a>
     </section>
@@ -239,7 +245,7 @@ function Intro() {
           <div className="relative min-h-[520px] overflow-hidden">
             <Image
               src={studioImage}
-              alt="Bright lash atelier suite with clean white treatment bedding and organized tools"
+              alt="Lash artist working with precision in a serene studio"
               fill
               sizes="(max-width: 1024px) 100vw, 50vw"
               className="image-cover"
@@ -271,7 +277,7 @@ function Portfolio() {
   );
 
   return (
-    <section id="work" className="bg-ivory py-24 md:py-36">
+    <section id="work" className="bg-white py-24 md:py-36">
       <div className="section-shell">
         <Reveal className="text-center">
           <p className="label">The Portfolio</p>
@@ -295,7 +301,7 @@ function Portfolio() {
             </button>
           ))}
         </div>
-        <motion.div layout className="mt-14 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <motion.div layout className="mt-14 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
           <AnimatePresence mode="popLayout">
             {filtered.map((item, index) => (
               <motion.button
@@ -316,9 +322,9 @@ function Portfolio() {
                   alt={item.alt}
                   fill
                   sizes="(max-width: 768px) 100vw, 33vw"
-                  className="image-cover transition duration-500 group-hover:scale-[1.04]"
+                  className="image-cover transition duration-500 group-hover:scale-[1.03]"
                 />
-                <span className="absolute inset-0 bg-mauve/0 transition duration-300 group-hover:bg-mauve/20" />
+                <span className="absolute inset-0 bg-charcoal/0 transition duration-300 group-hover:bg-charcoal/20" />
                 <span className="absolute inset-0 flex items-center justify-center opacity-0 transition duration-300 group-hover:opacity-100">
                   <span className="border border-white/70 px-5 py-3 text-[12px] font-semibold uppercase tracking-[0.12em]">
                     {item.title}
@@ -367,14 +373,14 @@ function Services() {
             <p className="label">The Menu</p>
             <h2 className="headline mt-5">What We Do.</h2>
           </Reveal>
-          <div className="mt-12 divide-y divide-charcoal/10">
+          <div className="mt-12 divide-y divide-line">
             {services.map((service, index) => (
               <motion.button
                 key={service.name}
                 onMouseEnter={() => setActive(index)}
                 onFocus={() => setActive(index)}
                 onClick={() => setActive(index)}
-                className="grid w-full gap-3 py-6 text-left transition duration-300 hover:bg-blush/50 sm:grid-cols-[1fr_auto] sm:px-4"
+                className="group grid w-full gap-3 py-6 text-left transition duration-300 hover:bg-[#FAFAFA] sm:grid-cols-[1fr_auto] sm:px-4"
                 initial={{ opacity: 0, x: -24 }}
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true, amount: 0.3 }}
@@ -384,10 +390,13 @@ function Services() {
                   <span className="font-display block text-[27px] leading-none text-charcoal">{service.name}</span>
                   <span className="mt-2 block text-sm text-muted">{service.description}</span>
                 </span>
-                <span className="self-center text-sm font-bold text-mauve">{service.price}</span>
+                <span className="self-center text-sm font-bold text-charcoal transition-colors group-hover:text-mauve">{service.price}</span>
               </motion.button>
             ))}
           </div>
+          <a className="pill mt-10 bg-mauve text-white shadow-[0_16px_42px_rgba(212,165,165,0.28)]" href="#book">
+            Book This Service
+          </a>
         </div>
         <Reveal delay={0.16} className="lg:sticky lg:top-28 lg:h-fit">
           <div className="relative min-h-[620px] overflow-hidden bg-plum">
@@ -424,19 +433,23 @@ function Process() {
   ];
 
   return (
-    <section className="bg-ivory py-24 md:py-36">
+    <section className="bg-white py-24 md:py-36">
       <div className="section-shell">
         <Reveal className="max-w-[620px]">
           <p className="label">The Experience</p>
           <h2 className="headline mt-5">How It Works.</h2>
         </Reveal>
-        <div className="mt-14 grid gap-5 md:grid-cols-3">
+        <div className="relative mt-14 grid gap-5 md:grid-cols-3">
+          <span className="absolute left-0 right-0 top-[68px] hidden h-px bg-line md:block" aria-hidden="true" />
           {steps.map(([number, title, text], index) => (
             <Reveal key={title} delay={index * 0.1}>
-              <article className="border-t border-gold bg-white px-7 py-9">
-                <p className="font-display text-[72px] font-normal leading-none text-gold/60">{number}</p>
+              <article className="relative border border-line bg-white px-7 py-9 shadow-[0_16px_50px_rgba(17,17,17,0.04)]">
+                <span className="mb-8 flex h-12 w-12 items-center justify-center rounded-full border border-line bg-white text-mauve">
+                  {index === 0 ? <Send size={20} /> : index === 1 ? <Wand2 size={20} /> : <Sparkles size={20} />}
+                </span>
+                <p className="font-display absolute right-7 top-6 text-[82px] font-normal leading-none text-mauve/18">{number}</p>
                 <h3 className="font-display mt-7 text-[30px] leading-none text-charcoal">{title}</h3>
-                <p className="mt-4 text-[15px] leading-7 text-muted">{text}</p>
+                <p className="mt-4 text-[16px] leading-7 text-charcoal">{text}</p>
               </article>
             </Reveal>
           ))}
@@ -475,15 +488,15 @@ function TransformationCard({
               className="image-cover contrast-110 saturate-110"
             />
           </div>
-          <span className="absolute left-4 top-4 bg-plum/70 px-3 py-2 text-[10px] font-bold uppercase tracking-[0.12em] text-white backdrop-blur">
+          <span className="absolute left-4 top-4 bg-charcoal/70 px-3 py-2 text-[10px] font-bold uppercase tracking-[0.12em] text-white backdrop-blur">
             Before
           </span>
-          <span className="absolute right-4 top-4 bg-mauve/80 px-3 py-2 text-[10px] font-bold uppercase tracking-[0.12em] text-white backdrop-blur">
+          <span className="absolute right-4 top-4 bg-mauve/90 px-3 py-2 text-[10px] font-bold uppercase tracking-[0.12em] text-white backdrop-blur">
             After
           </span>
           <span className="absolute bottom-0 top-0 w-px bg-white" style={{ left: `${position}%` }} />
           <span
-            className="absolute top-1/2 grid h-11 w-11 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full border border-white/70 bg-white/15 text-white backdrop-blur"
+            className="absolute top-1/2 grid h-11 w-11 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full border border-mauve bg-mauve text-white shadow-[0_10px_28px_rgba(212,165,165,0.38)]"
             style={{ left: `${position}%` }}
             aria-hidden="true"
           >
@@ -500,7 +513,7 @@ function TransformationCard({
             aria-label={`Compare before and after ${item.title}`}
           />
         </div>
-        <h3 className="font-display mt-5 text-2xl text-white">{item.title}</h3>
+        <h3 className="font-display mt-5 text-2xl font-semibold text-charcoal">{item.title}</h3>
       </article>
     </Reveal>
   );
@@ -508,11 +521,11 @@ function TransformationCard({
 
 function Transformations() {
   return (
-    <section className="bg-plum py-24 text-white md:py-36">
+    <section className="bg-white py-24 text-charcoal md:py-36">
       <div className="section-shell">
         <Reveal className="max-w-[680px]">
-          <p className="text-[12px] font-semibold uppercase tracking-[0.1em] text-gold">Transformations</p>
-          <h2 className="font-display mt-5 text-[clamp(42px,6vw,64px)] font-normal leading-none">The LASHED Effect.</h2>
+          <p className="label">Transformations</p>
+          <h2 className="headline mt-5">The LASHED Effect.</h2>
         </Reveal>
         <div className="mt-14 grid gap-6 md:grid-cols-3">
           {transformations.map((item, index) => (
@@ -536,18 +549,11 @@ function Testimonials() {
   }, []);
 
   return (
-    <section className="relative overflow-hidden bg-plum py-24 text-white md:py-36">
-      <Image
-        src={testimonialBg}
-        alt="Soft-focus lash detail background"
-        fill
-        sizes="100vw"
-        className="image-cover opacity-[0.12] blur-sm"
-      />
-      <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_10%,rgba(166,107,124,0.3),transparent_38%),linear-gradient(180deg,rgba(94,58,71,0.86),rgba(94,58,71,0.98))]" />
+    <section className="relative overflow-hidden bg-white py-24 text-charcoal md:py-36">
       <div className="section-shell relative z-10 text-center">
         <Reveal>
-          <h2 className="font-display text-[clamp(42px,6vw,64px)] font-normal leading-none">What Clients Say.</h2>
+          <p className="label">Client Notes</p>
+          <h2 className="headline mx-auto mt-5">What Clients Say.</h2>
         </Reveal>
         <div className="relative mx-auto mt-14 max-w-[860px]">
           <span className="font-display text-[116px] leading-none text-mauve">“</span>
@@ -559,20 +565,23 @@ function Testimonials() {
               exit={{ opacity: 0, scale: 0.98 }}
               transition={{ duration: 0.45 }}
             >
-              <blockquote className="font-display text-[clamp(28px,4.2vw,42px)] italic leading-tight text-white">
+              <blockquote className="font-display text-[clamp(28px,4.2vw,42px)] italic leading-tight text-charcoal">
                 {testimonials[active].quote}
               </blockquote>
               <figcaption className="mt-8">
-                <p className="text-[13px] font-semibold uppercase tracking-[0.14em] text-gold">
+                <span className="mx-auto mb-5 flex h-12 w-12 items-center justify-center rounded-full bg-blush text-sm font-bold text-charcoal">
+                  {testimonials[active].name.slice(0, 1)}
+                </span>
+                <p className="text-[13px] font-semibold uppercase tracking-[0.14em] text-charcoal">
                   {testimonials[active].name}
                 </p>
-                <p className="mt-2 text-sm text-white/60">{testimonials[active].service}</p>
+                <p className="mt-2 text-sm text-muted">{testimonials[active].service}</p>
               </figcaption>
             </motion.figure>
           </AnimatePresence>
           <div className="mt-10 flex items-center justify-center gap-4">
             <button
-              className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/20"
+              className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-line text-charcoal transition hover:border-mauve hover:text-mauve"
               onClick={() => setActive((active - 1 + testimonials.length) % testimonials.length)}
               aria-label="Previous testimonial"
             >
@@ -581,13 +590,13 @@ function Testimonials() {
             {testimonials.map((item, index) => (
               <button
                 key={item.name}
-                className={`h-2 rounded-full transition-all ${active === index ? "w-8 bg-gold" : "w-2 bg-white/30"}`}
+                className={`h-2 rounded-full transition-all ${active === index ? "w-8 bg-mauve" : "w-2 bg-line"}`}
                 onClick={() => setActive(index)}
                 aria-label={`Show testimonial ${index + 1}`}
               />
             ))}
             <button
-              className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/20"
+              className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-line text-charcoal transition hover:border-mauve hover:text-mauve"
               onClick={() => setActive((active + 1) % testimonials.length)}
               aria-label="Next testimonial"
             >
@@ -612,30 +621,30 @@ function Pricing() {
           {pricing.map((tier, index) => (
             <Reveal key={tier.name} delay={index * 0.1}>
               <article
-                className={`group relative h-full border p-8 transition duration-300 hover:-translate-y-1.5 hover:border-mauve hover:shadow-[0_30px_86px_rgba(30,30,30,0.14)] ${
+                className={`group relative flex h-full flex-col rounded-md border p-8 transition duration-300 hover:-translate-y-1.5 hover:border-mauve hover:shadow-[0_30px_86px_rgba(17,17,17,0.10)] ${
                   tier.badge
-                    ? "border-mauve bg-blush/45 shadow-[0_24px_80px_rgba(166,107,124,0.16)]"
-                    : "border-charcoal/10 bg-white shadow-[0_16px_55px_rgba(30,30,30,0.05)]"
+                    ? "border-line border-t-[3px] border-t-mauve bg-white shadow-[0_24px_80px_rgba(212,165,165,0.16)]"
+                    : "border-line bg-white shadow-[0_16px_55px_rgba(17,17,17,0.04)]"
                 }`}
               >
                 {tier.badge && (
-                  <span className="absolute right-6 top-6 bg-mauve px-3 py-2 text-[10px] font-bold uppercase tracking-[0.12em] text-white">
+                  <span className="absolute right-6 top-6 rounded-sm bg-mauve px-3 py-2 text-[10px] font-bold uppercase tracking-[0.12em] text-white">
                     {tier.badge}
                   </span>
                 )}
                 <h3 className="font-display text-[30px] text-charcoal">{tier.name}</h3>
                 <p className="mt-7 text-[32px] font-bold text-mauve">{tier.price}</p>
                 <p className="mt-2 text-sm text-muted">{tier.duration}</p>
-                <span className="my-8 block h-px w-full bg-gold" />
-                <ul className="space-y-3 text-[15px] text-muted">
+                <span className="my-8 block h-px w-full bg-line" />
+                <ul className="flex-1 space-y-3 text-[15px] text-charcoal">
                   {tier.features.map((feature) => (
                     <li key={feature} className="flex items-center gap-3">
-                      <Eye size={15} className="text-gold" />
+                      <Eye size={15} className="text-mauve" />
                       {feature}
                     </li>
                   ))}
                 </ul>
-                <a className="pill mt-9 border border-mauve text-mauve hover:bg-mauve hover:text-white" href="#book">
+                <a className="pill mt-9 bg-mauve text-white hover:bg-gold" href="#book">
                   Book This Set
                 </a>
               </article>
@@ -649,7 +658,7 @@ function Pricing() {
 
 function Artist() {
   return (
-    <section id="artist" className="bg-ivory py-24 md:py-36">
+    <section id="artist" className="bg-white py-24 md:py-36">
       <div className="section-shell grid items-center gap-14 lg:grid-cols-[0.95fr_1.05fr]">
         <Reveal>
           <div className="relative min-h-[580px] overflow-hidden bg-plum">
@@ -660,13 +669,13 @@ function Artist() {
               sizes="(max-width: 1024px) 100vw, 48vw"
               className="image-cover"
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-plum/45 to-transparent" />
+            <div className="absolute inset-0 bg-gradient-to-t from-charcoal/35 to-transparent" />
           </div>
         </Reveal>
         <Reveal delay={0.12}>
           <p className="label">The Artist</p>
           <h2 className="headline mt-5">The Hands Behind the Gaze.</h2>
-          <div className="mt-9 border-l border-gold pl-7">
+          <div className="mt-9 border-l border-mauve pl-7">
             <h3 className="font-display text-[32px] leading-none text-charcoal">Maya Chen</h3>
             <p className="mt-3 text-[12px] font-bold uppercase tracking-[0.12em] text-mauve">
               Founder & Lead Lash Artist
@@ -677,7 +686,7 @@ function Artist() {
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
             {["Certified Lash Technician", "Volume Certified", "Brow Lamination Specialist"].map((item) => (
-              <span key={item} className="border border-mauve/20 bg-white px-4 py-3 text-[12px] font-semibold text-charcoal">
+              <span key={item} className="rounded-full border border-line bg-white px-4 py-3 text-[12px] font-semibold text-charcoal">
                 {item}
               </span>
             ))}
@@ -700,7 +709,9 @@ function InstagramFeed() {
           {instagramImages.map((src, index) => (
             <Reveal key={`${src}-${index}`} delay={index * 0.04}>
               <a
-                href="#book"
+                href="https://www.instagram.com/"
+                target="_blank"
+                rel="noreferrer"
                 className="group relative block aspect-square overflow-hidden bg-plum"
                 aria-label={`Open LASHED social lash work image ${index + 1}`}
               >
@@ -711,7 +722,7 @@ function InstagramFeed() {
                   sizes="(max-width: 768px) 50vw, 16vw"
                   className="image-cover transition duration-500 group-hover:scale-[1.05]"
                 />
-                <span className="absolute inset-0 grid place-items-center bg-mauve/0 transition duration-300 group-hover:bg-mauve/25">
+                <span className="absolute inset-0 grid place-items-center bg-charcoal/0 transition duration-300 group-hover:bg-charcoal/20">
                   <AtSign className="scale-75 text-white opacity-0 transition duration-300 group-hover:scale-100 group-hover:opacity-100" />
                 </span>
               </a>
@@ -725,12 +736,12 @@ function InstagramFeed() {
 
 function BookingCTA() {
   return (
-    <section id="book" className="relative overflow-hidden bg-mauve py-24 text-center text-white md:py-32">
-      <div className="absolute inset-0 animate-[ctaShift_9s_ease-in-out_infinite] bg-[radial-gradient(circle_at_35%_20%,rgba(201,168,130,0.28),transparent_34%),linear-gradient(120deg,#A66B7C,#5E3A47)]" />
+    <section id="book" className="relative overflow-hidden bg-plum py-24 text-center text-white md:py-32">
+      <div className="absolute inset-0 bg-[radial-gradient(circle_at_35%_20%,rgba(212,165,165,0.18),transparent_34%)]" />
       <Reveal className="section-shell relative z-10">
         <h2 className="font-display text-[clamp(46px,7vw,76px)] font-normal leading-none">Your Best Gaze Awaits.</h2>
         <p className="mx-auto mt-6 max-w-[460px] text-lg text-white/90">Appointments fill fast. Secure yours today.</p>
-        <a className="pill mt-9 bg-white px-8 text-charcoal shadow-[0_18px_50px_rgba(30,30,30,0.22)]" href="mailto:hello@lashed-atelier.com">
+        <a className="pill mt-9 bg-mauve px-8 text-white shadow-[0_18px_50px_rgba(212,165,165,0.24)]" href="mailto:hello@lashed-atelier.com">
           Book Your Appointment
           <MoveUpRight size={16} />
         </a>
@@ -739,50 +750,39 @@ function BookingCTA() {
           <MoveUpRight size={15} />
         </a>
       </Reveal>
-      <style jsx global>{`
-        @keyframes ctaShift {
-          0%,
-          100% {
-            filter: hue-rotate(0deg) brightness(1);
-          }
-          50% {
-            filter: hue-rotate(-7deg) brightness(0.95);
-          }
-        }
-      `}</style>
     </section>
   );
 }
 
 function Footer() {
   return (
-    <footer className="bg-plum py-16 text-white">
+    <footer className="border-t border-line bg-white py-16 text-charcoal">
       <div className="section-shell">
         <div className="grid gap-10 md:grid-cols-[1.2fr_0.8fr_1fr]">
           <div>
             <p className="font-display text-4xl font-normal tracking-[0.08em]">LASHED</p>
-            <p className="mt-4 text-white/60">Define your gaze.</p>
-            <div className="mt-8 flex gap-4 text-gold">
+            <p className="mt-4 text-muted">Define your gaze.</p>
+            <div className="mt-8 flex gap-4 text-mauve">
               <AtSign aria-label="Instagram" />
               <Music2 aria-label="TikTok" />
             </div>
           </div>
-          <nav className="grid grid-cols-2 gap-4 text-sm text-white/70" aria-label="Footer navigation">
+          <nav className="grid grid-cols-2 gap-4 text-sm text-muted" aria-label="Footer navigation">
             {["Portfolio", "Services", "About", "Book", "Contact", "Privacy"].map((item) => (
-              <a key={item} href={item === "Book" ? "#book" : "#top"} className="transition hover:text-gold">
+              <a key={item} href={item === "Book" ? "#book" : "#top"} className="transition hover:text-mauve">
                 {item}
               </a>
             ))}
           </nav>
-          <div className="space-y-4 text-sm leading-7 text-white/65">
-            <p className="flex gap-3"><Pin className="mt-1 shrink-0 text-gold" size={16} />123 Beauty Lane, London, W1B 2AG</p>
-            <p className="flex gap-3"><Send className="mt-1 shrink-0 text-gold" size={16} />hello@lashed-atelier.com<br />+44 20 7123 4567</p>
-            <p className="flex gap-3"><Wand2 className="mt-1 shrink-0 text-gold" size={16} />Tue-Sat: 10am-8pm | Sun-Mon: Closed</p>
+          <div className="space-y-4 text-sm leading-7 text-muted">
+            <p className="flex gap-3"><Pin className="mt-1 shrink-0 text-mauve" size={16} />123 Beauty Lane, London, W1B 2AG</p>
+            <p className="flex gap-3"><Send className="mt-1 shrink-0 text-mauve" size={16} />hello@lashed-atelier.com<br />+44 20 7123 4567</p>
+            <p className="flex gap-3"><Wand2 className="mt-1 shrink-0 text-mauve" size={16} />Tue-Sat: 10am-8pm | Sun-Mon: Closed</p>
           </div>
         </div>
-        <div className="mt-14 flex flex-col justify-between gap-5 border-t border-white/10 pt-8 text-sm text-white/45 sm:flex-row">
+        <div className="mt-14 flex flex-col justify-between gap-5 border-t border-line pt-8 text-sm text-muted sm:flex-row">
           <p>© 2026 Lashed Atelier. All rights reserved.</p>
-          <a href="#top" className="text-gold transition hover:text-white">Back to top ↑</a>
+          <a href="#top" className="text-mauve transition hover:text-charcoal">Back to top ↑</a>
         </div>
       </div>
     </footer>

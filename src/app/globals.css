@@ -2,25 +2,27 @@
 @import "tailwindcss";
 
 @theme {
-  --color-mauve: #a66b7c;
-  --color-plum: #5e3a47;
-  --color-blush: #f5e9ed;
-  --color-charcoal: #1e1e1e;
-  --color-ivory: #faf7f5;
-  --color-gold: #c9a882;
-  --color-muted: #8a8a8a;
+  --color-mauve: #d4a5a5;
+  --color-plum: #111111;
+  --color-blush: #fdf8f8;
+  --color-charcoal: #1a1a1a;
+  --color-ivory: #ffffff;
+  --color-gold: #c9a08c;
+  --color-muted: #6b6b6b;
+  --color-line: #e8e8e8;
   --font-serif: "Playfair Display";
   --font-sans: "Inter";
 }
 
 :root {
-  --mauve: #a66b7c;
-  --plum: #5e3a47;
-  --blush: #f5e9ed;
-  --charcoal: #1e1e1e;
-  --ivory: #faf7f5;
-  --gold: #c9a882;
-  --muted: #8a8a8a;
+  --mauve: #d4a5a5;
+  --plum: #111111;
+  --blush: #fdf8f8;
+  --charcoal: #1a1a1a;
+  --ivory: #ffffff;
+  --gold: #c9a08c;
+  --muted: #6b6b6b;
+  --line: #e8e8e8;
   --white: #ffffff;
   --font-playfair: "Playfair Display";
   --font-inter: "Inter";
@@ -68,7 +70,7 @@ a:focus-visible {
 
 ::selection {
   background: var(--mauve);
-  color: white;
+  color: var(--charcoal);
 }
 
 .font-display {
@@ -99,7 +101,7 @@ a:focus-visible {
 }
 
 .body-copy {
-  color: var(--muted);
+  color: var(--charcoal);
   font-size: 16px;
   line-height: 1.7;
   max-width: 55ch;
@@ -107,7 +109,7 @@ a:focus-visible {
 
 .pill {
   align-items: center;
-  border-radius: 999px;
+  border-radius: 6px;
   display: inline-flex;
   font-size: 12px;
   font-weight: 700;
